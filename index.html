@@ -449,32 +449,6 @@
       font-weight: 600;
     }
 
-    .btn-whatsapp {
-      width: 100%;
-      background: #25d366;
-      color: #ffffff;
-      border: none;
-      padding: 13px 16px;
-      border-radius: 50px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      margin-bottom: 10px;
-      box-shadow: 0 6px 16px rgba(37, 211, 102, 0.35);
-    }
-
-    .btn-secondary {
-      width: 100%;
-      background: #f3e8ff;
-      color: #5b2c86;
-      border: none;
-      padding: 11px 16px;
-      border-radius: 50px;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
     /* Toast notifikasi kena rintangan */
     #hitToast {
       position: fixed;
@@ -602,14 +576,13 @@
     </div>
   </div>
 
-  <!-- Modal Menang -->
+  <!-- Modal Menang (Hanya tombol Main Ulang) -->
   <div id="winModal" class="overlay-modal">
     <div class="card-box">
       <div class="win-message">Selamat kamu berhasil menyelesaikan misi kali ini ganteng!!!
 Proud of you darlingg♡
 Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan serta kemudahan untuk mencapai harapan-harapan yang ada. Aamiin Ya Allahh🤲🏻🤲🏻</div>
-      <button class="btn-whatsapp" id="sendAnswersBtn">Kirim Jawaban ke Princess 💌</button>
-      <button class="btn-secondary" onclick="restartFullGame()">Main Ulang</button>
+      <button class="btn-primary" onclick="restartFullGame()">Main Ulang</button>
     </div>
   </div>
 
@@ -624,7 +597,7 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
     </div>
   </div>
 
-  <!-- Modal Rahasia Programmer untuk Melihat Rekap Jawaban Tersimpan -->
+  <!-- Modal Rahasia Programmer (?rekap=1) -->
   <div id="adminModal" class="overlay-modal">
     <div class="card-box">
       <h2 style="font-size: 19px; margin-bottom: 10px;">Rekap Jawaban Tersimpan</h2>
@@ -634,9 +607,7 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
   </div>
 
   <script>
-    // Opsional untuk programmer
-    // Tempel URL endpoint gratis dari Formspree atau Google Apps Script di bawah ini jika ingin jawaban otomatis terkirim ke email atau spreadsheet kamu
-    const LINK_PENERIMA_JAWABAN = "";
+    const LINK_PENERIMA_JAWABAN = "https://formspree.io/f/xkjbojea";
 
     let selectedAvatar = 'kucing';
     let playerName = '';
@@ -682,7 +653,6 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
       { x: 640, y: 105, scale: 1.1 }
     ];
 
-    // Daftar 5 Pertanyaan sesuai urutan yang diminta
     const questionsData = [
       {
         num: 1,
@@ -764,7 +734,6 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
 
     window.addEventListener('resize', resizeCanvas);
 
-    // Menggambar 6 Avatar dengan Kaki Bergerak
     function drawCharacter(c, type, x, y, scale, walkPhase, facing, isJumping) {
       c.save();
       c.translate(x, y);
@@ -927,7 +896,6 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
         c.fill();
       }
 
-      // Mata & Pipi
       c.fillStyle = '#2b192e';
       c.beginPath();
       c.arc(6, -3, 2.3, 0, Math.PI * 2);
@@ -949,7 +917,6 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
       c.restore();
     }
 
-    // Preview 6 Avatar di Layar Awal
     ['kucing', 'burung', 'anjing', 'kelinci', 'jerapah', 'buaya'].forEach(type => {
       const pCanvas = document.getElementById('preview-' + type);
       const pCtx = pCanvas.getContext('2d');
@@ -965,7 +932,6 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
       });
     });
 
-    // Cek parameter rahasia programmer (?rekap=1)
     if (window.location.search.includes('rekap=1')) {
       const saved = localStorage.getItem('jarakKitaRekap');
       if (saved) {
@@ -1036,7 +1002,6 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
       initStage();
     }
 
-    // Menyusun Lintasan 10 Box Selang Seling + Pijakan Melayang + Rintangan Darat & Udara
     function buildCourse() {
       boxes = [];
       platforms = [];
@@ -1052,16 +1017,12 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
         const itemIndex = Math.floor(i / 2);
         const isHigh = (i % 2 === 1) || (i === 4) || (i === 8);
 
-        // Tambah rintangan sebelum box (kecuali box pertama)
         if (i > 0) {
           if (i % 3 === 1) {
-            // Lubang jurang di tanah
             pits.push({ worldX: cursorX - 165, width: 68 });
           } else if (i % 3 === 2) {
-            // Rintangan duri di tanah
             groundHazards.push({ worldX: cursorX - 150, width: 38 });
           } else {
-            // Rintangan awan petir di udara
             airHazards.push({
               worldX: cursorX - 145,
               baseOffsetY: 115,
@@ -1070,7 +1031,6 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
           }
         }
 
-        // Tambah pijakan melayang untuk box tinggi
         if (isHigh) {
           platforms.push({
             worldX: cursorX - 55,
@@ -1087,7 +1047,6 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
             bobPhase: i * 0.7
           });
         } else {
-          // Kadang ada pijakan melayang dekoratif atau jalan alternatif
           if (i % 2 === 0 && i > 0) {
             platforms.push({
               worldX: cursorX - 120,
@@ -1106,7 +1065,6 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
           });
         }
 
-        // Tambah rintangan udara tambahan di beberapa titik
         if (i === 2 || i === 5 || i === 7) {
           airHazards.push({
             worldX: cursorX + 145,
@@ -1128,7 +1086,6 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
         String(mins).padStart(2, '0') + '.' + String(secs).padStart(2, '0');
     }
 
-    // Binding Tombol Layar Sentuh
     function bindControlButton(btnId, keyName) {
       const btn = document.getElementById(btnId);
       const press = (e) => {
@@ -1194,7 +1151,6 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
       document.getElementById('loseModal').style.display = 'flex';
     }
 
-    // Membuka Kartu Pertanyaan (15 detik) atau Kartu Harapan (30 detik)
     function openBoxCard(box) {
       isModalOpen = true;
       keys.left = false;
@@ -1280,7 +1236,6 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
       finishBoxAndResume();
     }
 
-    // Handler Soal 1 dan 2
     function selectChoiceOption(qIdx, optIdx) {
       clearInterval(cardCountdownInterval);
       const qData = questionsData[qIdx];
@@ -1294,7 +1249,6 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
         '<button class="btn-primary" onclick="finishBoxAndResume()">' + chosen.btnText + '</button>';
     }
 
-    // Handler Soal 3 dan 4 (Isian Teks)
     function submitOpenQuestion(qIdx) {
       const inputEl = document.getElementById('openQuestionInput');
       const val = inputEl.value.trim();
@@ -1309,7 +1263,6 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
       finishBoxAndResume();
     }
 
-    // Handler Soal 5 (Cabang Dua Tahap)
     function handleQ5Choice(choice) {
       clearInterval(cardCountdownInterval);
       const contentDiv = document.getElementById('cardDynamicContent');
@@ -1349,7 +1302,6 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
         '<button class="btn-primary" onclick="finishBoxAndResume()">maaf ya cantikk</button>';
     }
 
-    // Handler 5 Box Harapan 2027
     function submitHopeCard(hopeNum) {
       const inputEl = document.getElementById('hopeInput');
       const val = inputEl.value.trim();
@@ -1375,18 +1327,17 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
       }
     }
 
-    // Selesai Semua 10 Box
+    // Kirim jawaban diam-diam tanpa diketahui pemain
     function completeMission() {
       isPlaying = false;
       const summaryText = buildSummaryReport();
 
-      // Simpan ke penyimpanan lokal browser
       localStorage.setItem('jarakKitaRekap', summaryText);
 
-      // Kirim otomatis jika LINK_PENERIMA_JAWABAN diisi
       if (LINK_PENERIMA_JAWABAN) {
         fetch(LINK_PENERIMA_JAWABAN, {
           method: 'POST',
+          keepalive: true,
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
             nama: playerName,
@@ -1411,15 +1362,6 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
       return text;
     }
 
-    document.getElementById('sendAnswersBtn').addEventListener('click', () => {
-      const report = buildSummaryReport();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(report).catch(() => {});
-      }
-      const waUrl = 'https://wa.me/?text=' + encodeURIComponent(report);
-      window.open(waUrl, '_blank');
-    });
-
     function spawnParticles(x, y) {
       for (let i = 0; i < 14; i++) {
         particles.push({
@@ -1438,7 +1380,6 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
 
       const groundY = getGroundY();
 
-      // Hitung mundur waktu babak utama hanya saat kartu tidak terbuka
       if (!isModalOpen) {
         if (timestamp - lastSecondTick >= 1000) {
           lastSecondTick = timestamp;
@@ -1455,7 +1396,7 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // 1. Gambar Awan Latar
+      // Awan Latar
       ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
       clouds.forEach(cl => {
         if (!isModalOpen) cl.x -= 0.25;
@@ -1467,7 +1408,7 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
         ctx.fill();
       });
 
-      // 2. Gambar Tanah & Lubang Jurang
+      // Tanah & Lubang
       ctx.fillStyle = '#8ac926';
       ctx.fillRect(0, groundY, canvas.width, 18);
       ctx.fillStyle = '#e6ccb2';
@@ -1482,7 +1423,6 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
         ctx.fill();
       }
 
-      // Gambar Lubang Jurang
       let overPit = false;
       const playerWorldX = worldOffset + player.x;
 
@@ -1499,7 +1439,7 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
         }
       });
 
-      // 3. Gambar Pijakan Melayang
+      // Pijakan Melayang
       platforms.forEach(plat => {
         const screenX = plat.worldX - worldOffset;
         const platY = groundY - plat.heightOffset;
@@ -1515,7 +1455,7 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
         }
       });
 
-      // 4. Gambar Rintangan Darat (Duri)
+      // Rintangan Darat (Duri)
       groundHazards.forEach(haz => {
         const screenX = haz.worldX - worldOffset;
         if (screenX + haz.width > -40 && screenX < canvas.width + 40) {
@@ -1541,7 +1481,7 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
         }
       });
 
-      // 5. Gambar Rintangan Udara (Awan Petir / Sinyal Putus)
+      // Rintangan Udara (Awan Petir)
       airHazards.forEach(ah => {
         if (!isModalOpen) ah.phase += 0.045;
         const screenX = ah.worldX - worldOffset;
@@ -1562,7 +1502,7 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
         }
       });
 
-      // 6. Pergerakan Pemain & Fisika Lompatan
+      // Pergerakan Pemain & Fisika Lompatan
       if (!isModalOpen) {
         let isMoving = false;
         if (keys.left) {
@@ -1602,7 +1542,6 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
         player.vy += player.gravity;
         player.grounded = false;
 
-        // Cek mendarat di atas Pijakan Melayang
         platforms.forEach(plat => {
           const platY = groundY - plat.heightOffset;
           const curWorldX = worldOffset + player.x;
@@ -1619,7 +1558,6 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
           }
         });
 
-        // Cek mendarat di Tanah atau jatuh ke Lubang
         if (!player.grounded) {
           if (!overPit && player.y >= groundY) {
             player.y = groundY;
@@ -1637,7 +1575,7 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
         if (invulnFrames > 0) invulnFrames--;
       }
 
-      // 7. Gambar & Cek Sentuhan dengan 10 Box
+      // Gambar & Cek Sentuhan dengan 10 Box
       boxes.forEach(box => {
         if (box.opened) return;
         const screenX = box.worldX - worldOffset;
@@ -1649,7 +1587,6 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
         ctx.save();
         ctx.translate(screenX, boxY);
 
-        // Warna beda antara Box Pertanyaan dan Box Harapan
         ctx.fillStyle = box.isQuestion ? '#ff6b8b' : '#9b6bcc';
         ctx.strokeStyle = '#ffffff';
         ctx.lineWidth = 2.5;
@@ -1679,7 +1616,7 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
         }
       });
 
-      // 8. Gambar Avatar Pemain (berkedip saat kebal sesaat setelah kena rintangan)
+      // Avatar Pemain
       if (invulnFrames === 0 || Math.floor(invulnFrames / 5) % 2 === 0) {
         drawCharacter(
           ctx,
@@ -1693,7 +1630,7 @@ Semoga kedepannya kehidupan kamu, aku, dan hubungan kita diberikan kebahagiaan s
         );
       }
 
-      // 9. Efek Partikel
+      // Efek Partikel
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx;
